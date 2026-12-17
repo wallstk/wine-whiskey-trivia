@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#112b2a">
+  <meta name="description" content="A private-feeling, two-player Christmas movie trivia game. No accounts. No database.">
+  <title>Steve and Bec's wine and wiskey trivia challenge Christmas Edition</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-top wrap" aria-label="Site header">
+    <a class="brand" href="./index.html" aria-label="Steve and Bec’s game home"><span class="brand-icon" aria-hidden="true">🎄</span><span>STEVE & <b>BEC</b> 🥃🍷</span></a>
+    <span class="top-tag">🍿 TWO PHONES · ONE MOVIE 🎬</span>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="little-star" aria-hidden="true">🎅</span> OUR CHRISTMAS CHAMPIONSHIP <span class="little-star" aria-hidden="true">🏆</span></div>
+        <h1 id="hero-title" class="champ-title">Steve and Bec's <em>wine and wiskey</em> trivia challenge <span class="christmas-title">Christmas Edition</span> 🎄🏆</h1>
+        <p>🍷🥃 Two players, two iPhones, one Christmas movie. Play separately, lock your picks, and reveal the scores together when you’re both ready! 🎬</p>
+      </div>
+      <div class="tower-art" aria-hidden="true"><div class="moon"></div><div class="tower"><div class="windows"></div></div><div class="snow s1">✳</div><div class="snow s2">✦</div><div class="snow s3">✳</div></div>
+      <div class="hero-foot"><span>🎅 MOVIE NIGHT CHAMPIONSHIP</span><span>🔒 NO ACCOUNTS REQUIRED</span></div>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="panel setup" id="setup" aria-labelledby="setup-title">
+      <div class="section-head"><div><span class="kicker">🎟️ 01 / GET READY</span><h2 id="setup-title">Pick tonight’s movie 🎥</h2></div><span class="tiny-badge">🎬 &nbsp;FILL IN THE BLANK</span></div>
+      <div class="setup-grid">
+        <label class="field"><span>🎞️ Movie</span><select id="movie-select" aria-label="Choose a movie"></select></label>
+        <label class="field"><span>🧑 Your first name</span><input id="player-name" type="text" maxlength="32" placeholder="e.g. Steven" autocomplete="given-name"></label>
+      </div>
+      <div id="movie-detail" class="movie-detail"></div>
+      <button class="btn btn-primary" id="start-btn" type="button">Let’s play! 🎮 <span aria-hidden="true">→</span></button>
+      <p class="micro">Your progress stays on this phone. Your partner does the same on theirs.</p>
+    </section>
+    <section id="play" hidden aria-labelledby="play-title">
+      <div class="panel game-head">
+        <div class="game-head-top"><div><span class="kicker">🍿 02 / THE QUIZ</span><h2 id="play-title">Watch closely. 👀</h2></div><button type="button" class="text-btn" id="switch-btn">← Movies</button></div>
+        <p id="playing-as" class="subtle"></p>
+        <div class="progress-meta"><span id="progress-label">0 / 20 answered</span><span id="save-label">Saves automatically</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress-track"><div id="progress-bar"></div></div>
+      </div>
+      <form id="question-form" class="questions" autocomplete="off"></form>
+      <div class="panel action-panel" id="lock-panel"><div class="action-copy"><span class="kicker">🔒 03 / LOCK IT IN</span><h2>Final answer? 🥃</h2><p>Once you lock, the answers on this phone can’t be edited for this round.</p></div><button type="button" id="lock-btn" class="btn btn-primary" disabled>Lock in my answers 🔐 <span aria-hidden="true">✓</span></button><p id="lock-help" class="micro">Complete all 20 answers to lock your entry.</p></div>
+      <section class="panel locked-panel" id="locked-panel" hidden aria-labelledby="locked-title">
+        <div class="locked-seal" aria-hidden="true">✓</div><span class="kicker">✅ 03 / ENTRY LOCKED</span><h2 id="locked-title">You’re locked in! 🎉</h2><p>Your answers are saved on this phone. Send your locked entry to your partner so one of you can reveal both scores.</p>
+        <div class="button-row"><button type="button" id="share-btn" class="btn btn-primary">Send my entry 📱 ↗</button><button type="button" id="copy-btn" class="btn btn-secondary">Copy link 🔗</button></div>
+        <details class="import-details" id="import-details"><summary>Have your partner’s link or code? 📩 <span aria-hidden="true">＋</span></summary><label class="field"><span>Paste their full link or entry code</span><textarea id="partner-code" rows="3" placeholder="Paste their message link or entry code…" spellcheck="false"></textarea></label><button type="button" id="import-btn" class="btn btn-secondary">Import entry 📩</button></details>
+        <div class="partner-status" id="partner-status"><span class="status-dot"></span><div><strong>Waiting for the other player</strong><p>They should finish, lock in, and send you their entry.</p></div></div>
+        <button type="button" id="reveal-btn" class="btn btn-gold" disabled>Reveal scores 🏆 <span aria-hidden="true">✦</span></button>
+        <p class="micro">Scores are hidden until you tap Reveal. No shared account or database.</p>
+      </section>
+      <section class="panel results-panel" id="results-panel" hidden aria-labelledby="results-title">
+        <span class="kicker">🏆 04 / GAME OVER</span><h2 id="results-title">The results are in! 🥂</h2><p class="subtle">Automatic scoring is based on the accepted short answers. Review close spellings together.</p>
+        <div class="score-grid" id="score-grid"></div>
+        <div class="review-title"><h3>Answer review 🎬</h3><span class="tiny-badge">SPOILERS BELOW</span></div>
+        <div id="answer-review" class="answer-review"></div>
+        <button type="button" id="new-round-btn" class="btn btn-secondary">Play another round 🎄 ↻</button>
+      </section>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>🎄 STEVE & BEC’S CHRISTMAS CHALLENGE 🏆</span><span>🍷🥃 KEEP THE TRADITION GOING.</span></footer>
+</body>
+</html>
