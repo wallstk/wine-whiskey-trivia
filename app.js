@@ -106,7 +106,7 @@
     if (!match||!validEntry(entry,match))return notice('This entry is invalid, or uses a different version of the quiz.');
     if (!current || identity(quiz)!==identity(match)){
       pending={...entry,locked:true};
-      $('movie-select').value=match.id;movieDetail();
+      $('movie-select').value=match.id;quiz=match;store('movie-night:selected-quiz',match.id);const own=getCurrent();$('player-name').value=own?.name||'';movieDetail();
       if (current && identity(quiz)!==identity(match)) { show('setup');notice(`Entry for ${match.title} received. Start that movie to import it.`); }
       else notice(`Entry from ${entry.name} received. Start this movie on your phone and lock your own answers to compare.`);
       return;
@@ -124,9 +124,12 @@
     if(incoming)importEntry(incoming,true);else notice('This shared entry link is damaged. Ask your partner to resend it.');
   }
   function injectKey(){
+    const practice=quiz.id==='practice';
+    const file=practice?'practice-answer-key.js':'answer-key.js';
+    const existing=practice?window.QUIZ_PRACTICE_ANSWER_KEYS:window.QUIZ_ANSWER_KEYS;
     return new Promise((resolve,reject)=>{
-      if(window.QUIZ_ANSWER_KEYS)return resolve();
-      const script=document.createElement('script');script.src='answer-key.js';script.onload=resolve;script.onerror=()=>reject(Error('Answer key could not be loaded. Check that answer-key.js was uploaded.'));document.head.appendChild(script);
+      if(existing)return resolve();
+      const script=document.createElement('script');script.src=file;script.onload=resolve;script.onerror=()=>reject(Error(`The scoring key could not be loaded. Check that ${file} was uploaded.`));document.head.appendChild(script);
     });
   }
   const esc=(s)=>{const d=document.createElement('div');d.textContent=String(s);return d.innerHTML;};
@@ -138,7 +141,7 @@
     if(!window.confirm('Both entries are locked. Reveal both scores and the answer key now?'))return;
     $('reveal-btn').disabled=true;
     try{
-      await injectKey();const key=window.QUIZ_ANSWER_KEYS?.[quiz.id];
+      await injectKey();const key=(quiz.id==='practice'?window.QUIZ_PRACTICE_ANSWER_KEYS:window.QUIZ_ANSWER_KEYS)?.[quiz.id];
       if(!key || quiz.questions.some(q=>!Array.isArray(key[q.id])||!key[q.id].length))throw Error('This quiz is missing an answer in its key.');
       const points=[score(current,key),score(partner,key)];
       $('score-grid').replaceChildren();
@@ -171,7 +174,10 @@
   }
   if(!library.length){notice('No movies were found. Check questions.js.');return;}
   library.forEach(q=>{const o=document.createElement('option');o.value=q.id;o.textContent=`${q.title} (${q.questions.length})`;$('movie-select').append(o);});
-  $('movie-select').addEventListener('change',movieDetail);movieDetail();
+  const lastMovie=getStored('movie-night:selected-quiz');
+  if(typeof lastMovie==='string' && library.some(q=>q.id===lastMovie)){$('movie-select').value=lastMovie;quiz=library.find(q=>q.id===lastMovie);}
+  $('movie-select').addEventListener('change',()=>{quiz=library.find(q=>q.id===$('movie-select').value)||library[0];store('movie-night:selected-quiz',quiz.id);const saved=getCurrent();$('player-name').value=saved?.name||'';movieDetail();});movieDetail();
+  $('practice-select-btn').addEventListener('click',()=>{$('movie-select').value='practice';quiz=library.find(q=>q.id==='practice');store('movie-night:selected-quiz','practice');const saved=getCurrent();$('player-name').value=saved?.name||'';movieDetail();notice('🎁 Practice round selected — eight easy questions and zero movie spoilers.');$('player-name').focus();});
   $('start-btn').addEventListener('click',start);
   $('player-name').addEventListener('keydown',e=>{if(e.key==='Enter')start();});
   $('lock-btn').addEventListener('click',lock);

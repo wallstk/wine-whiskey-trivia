@@ -3,7 +3,11 @@
   const $ = (id) => document.getElementById(id);
   const source=window.QUIZ_LIBRARY||[];
   const keys=window.QUIZ_ANSWER_KEYS||{};
-  let movies=structuredClone(source).map(q=>({ ...q,questions:q.questions.map(x=>({...x,accepted:[...(keys[q.id]?.[x.id]||[])]})) }));
+  const practiceKeys=window.QUIZ_PRACTICE_ANSWER_KEYS||{};
+  let movies=structuredClone(source).map(q=>({ ...q,questions:q.questions.map(x=>({...x,accepted:[...((q.id==='practice'?practiceKeys:keys)[q.id]?.[x.id]||[])]})) }));
+  // Unedited movie revisions must remain stable so updating the practice quiz
+  // never invalidates Die Hard entries (or changes its questions/answers).
+  const originals=new Map(movies.map(m=>[m.id,JSON.stringify(m)]));
   let active=0;
   const note=(s)=>$('editor-note').textContent=s;
   function current(){return movies[active];}
@@ -70,13 +74,13 @@
       if(movie.questions.some(q=>!q.text.trim()||!q.text.includes('_')||!q.accepted.length))return note(`“${movie.title}” needs a blank and accepted answer for every question.`);
       if(movie.questions.some(q=>q.accepted.some(a=>!a.trim())))return note('Answer variants cannot be empty.');
     }
-    const newLibrary=movies.map(m=>({id:m.id,revision:`${m.id}-${Date.now().toString(36)}`,title:m.title,movie:m.movie,tagline:m.tagline,questions:m.questions.map((q,i)=>({id:String(i+1),text:q.text}))}));
-    const newKeys={};movies.forEach(m=>{newKeys[m.id]={};m.questions.forEach((q,i)=>newKeys[m.id][String(i+1)]=q.accepted);});
+    const newLibrary=movies.map(m=>({id:m.id,revision:originals.get(m.id)===JSON.stringify(m)?m.revision:`${m.id}-${Date.now().toString(36)}`,title:m.title,movie:m.movie,tagline:m.tagline,questions:m.questions.map((q,i)=>({id:String(i+1),text:q.text}))}));
+    const newKeys={},newPracticeKeys={};movies.forEach(m=>{const target=m.id==='practice'?newPracticeKeys:newKeys;target[m.id]={};m.questions.forEach((q,i)=>target[m.id][String(i+1)]=q.accepted);});
     const header='/* Movie Night quiz data. Generated in editor.html. Keep both files together. */\n';
     const script=(obj)=>JSON.stringify(obj,null,2).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-    const files=[['questions.js',`${header}window.QUIZ_LIBRARY = ${script(newLibrary)};\n`],['answer-key.js',`/* SPOILERS. Loaded by the player only when results are revealed. */\nwindow.QUIZ_ANSWER_KEYS = ${script(newKeys)};\n`]];
+    const files=[['questions.js',`${header}window.QUIZ_LIBRARY = ${script(newLibrary)};\n`],['answer-key.js',`/* SPOILERS. Loaded by the player only when results are revealed. */\nwindow.QUIZ_ANSWER_KEYS = ${script(newKeys)};\n`],['practice-answer-key.js',`/* PRACTICE ANSWERS ONLY. Loaded on practice Reveal. */\nwindow.QUIZ_PRACTICE_ANSWER_KEYS = ${script(newPracticeKeys)};\n`]];
     download('movie-night-quiz-update.zip',zipFiles(files));
-    note('Quiz update ZIP downloaded. Unzip it and replace both questions.js and answer-key.js on your website. Older entries will no longer match this revision.');
+    note('Quiz update ZIP downloaded. Unzip and replace all three quiz files on your website. Unchanged movie rounds keep their existing revisions.');
   }
   $('editor-movie').addEventListener('change',()=>{saveMetadata();active=Number($('editor-movie').value);refresh();});
   ['edit-title','edit-movie','edit-tagline'].forEach(id=>$(id).addEventListener('input',saveMetadata));

@@ -29,4 +29,21 @@ window.QUIZ_LIBRARY = [
       {id:'20',text:'Near the end of the movie, Holly punches television reporter Richard __________ in the face.'}
     ]
   }
+  ,{
+    id: 'practice',
+    revision: 'practice-1-20261217',
+    title: '🎁 Practice Round — No Movie Spoilers',
+    movie: 'Christmas Warm-Up · 8 questions',
+    tagline: 'Try the whole game before movie night. No movie knowledge needed!',
+    questions: [
+      {id:'1',text:'A regular week has __________ days.'},
+      {id:'2',text:'Complete the countdown: “Ready, set, __________!”'},
+      {id:'3',text:'A snowman often has a carrot for a __________.'},
+      {id:'4',text:'The app for taking photos on an iPhone is called __________.'},
+      {id:'5',text:'A red-and-white striped Christmas candy is a candy __________.'},
+      {id:'6',text:'The month after November is __________.'},
+      {id:'7',text:'A star or angel is often placed on top of a Christmas __________.'},
+      {id:'8',text:'The opposite of “open” is __________.'}
+    ]
+  }
 ];
