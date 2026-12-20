@@ -1,0 +1,87 @@
+/* Three additional movies. Questions only. */
+window.WW_MOVIES = Object.assign(window.WW_MOVIES || {}, {
+  "white-christmas": {
+    "title": "White Christmas",
+    "icon": "🎶",
+    "year": 1954,
+    "subtitle": "A snowy Vermont musical getaway. ❄️",
+    "questions": [
+      "The opening wartime entertainment takes place on Christmas __________.",
+      "The commanding general honored by the troops is General __________.",
+      "The soldier who saves Bob from falling scenery is Phil __________.",
+      "After the war, Bob and Phil become a popular song-and-__________ act.",
+      "The sisters performing at the nightclub are Betty and __________.",
+      "The sisters’ last name is __________.",
+      "The sisters perform a song about being __________.",
+      "The men follow the sisters by __________ to Vermont.",
+      "The Vermont destination is the Columbia __________.",
+      "The inn is owned by their former General __________.",
+      "The inn has no snow, even though it is in __________.",
+      "Bob and Phil decide to stage a __________ to help the inn.",
+      "The housekeeper at the inn is named __________.",
+      "The general tries to return to the __________.",
+      "The show’s rehearsal includes a number called “Choreography,” featuring modern __________.",
+      "Bob appears on television to invite veterans of the __________ Division.",
+      "The invitation asks the veterans to come to __________.",
+      "The general walks into a room filled with his former __________.",
+      "A curtain opens to reveal falling __________.",
+      "The finale features the title song “White __________.”"
+    ]
+  },
+  "batman-returns": {
+    "title": "Batman Returns",
+    "icon": "🦇",
+    "year": 1992,
+    "subtitle": "Gotham gets a very strange Christmas. 🐧",
+    "questions": [
+      "The baby abandoned in the opening is later known as the __________.",
+      "His parents abandon his carriage into the city __________.",
+      "Gotham prepares to light a giant Christmas __________.",
+      "The wealthy businessman pushing a power plant is Max __________.",
+      "Max’s assistant is Selina __________.",
+      "The masked hero who responds to the attack is __________.",
+      "Max pushes Selina out of an office __________.",
+      "Selina’s apartment is visited by several __________.",
+      "Selina creates a black costume and becomes __________.",
+      "The Penguin lives beneath Gotham in the __________.",
+      "The Penguin’s first name is __________.",
+      "The Penguin’s surname is __________.",
+      "Max promotes the Penguin as a candidate for __________.",
+      "The Penguin rides around in a giant yellow rubber __________.",
+      "Bruce Wayne’s butler is named __________.",
+      "Batman and Catwoman meet at a masked __________.",
+      "The Penguin plans to abduct Gotham’s firstborn __________.",
+      "The Penguin’s army includes penguins carrying __________.",
+      "In the underground showdown, Max Shreck is confronted by __________.",
+      "Near the end, Bruce spots a __________ in an alley."
+    ]
+  },
+  "mickeys-christmas-carol": {
+    "title": "Mickey's Christmas Carol",
+    "icon": "🐭",
+    "year": 1983,
+    "subtitle": "A Dickens classic with Disney friends. 🎄",
+    "questions": [
+      "The miser at the center of the story is Ebenezer __________.",
+      "Scrooge’s dead business partner is Jacob __________.",
+      "Scrooge says his former partner was buried at __________.",
+      "The clerk Bob Cratchit is played by __________ Mouse.",
+      "Bob tries to warm frozen __________ with a piece of coal.",
+      "Bob asks for half a day off for __________.",
+      "Scrooge’s nephew Fred is played by __________ Duck.",
+      "Fred invites Scrooge to Christmas __________.",
+      "Two visitors collect donations for the __________.",
+      "The ghost of Jacob Marley is played by __________.",
+      "Marley wears heavy __________ as punishment.",
+      "The Ghost of Christmas Past is played by Jiminy __________.",
+      "In the past, Scrooge remembers a woman named __________.",
+      "The Ghost of Christmas Present is played by Willie the __________.",
+      "The Present spirit shows Scrooge the home of Bob __________.",
+      "Bob’s young son is called Tiny __________.",
+      "The Ghost of Christmas Yet to Come is played by __________.",
+      "The future spirit shows Scrooge his own __________.",
+      "On Christmas morning, Scrooge offers the charity collectors gold __________.",
+      "At the end, Scrooge visits the Cratchit family and brings a Christmas __________."
+    ]
+  }
+});

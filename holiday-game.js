@@ -124,7 +124,7 @@
   function loadKey() {
     return new Promise((resolve,reject) => {
       if (window.WW_KEYS?.[movieId]) { resolve(window.WW_KEYS[movieId]);return; }
-      const script=document.createElement('script');script.src='holiday-answer-key.js';script.onload=()=>{
+      const script=document.createElement('script');script.src=(['white-christmas','batman-returns','mickeys-christmas-carol'].includes(movieId) ? 'holiday-extra-answer-key.js' : 'holiday-answer-key.js');script.onload=()=>{
         const key=window.WW_KEYS?.[movieId]; if(key && key.length===20 && key.every(a=>Array.isArray(a) && a.length))resolve(key);
         else reject(Error('Answer key is missing or invalid.'));
       };script.onerror=()=>reject(Error('Answer key file could not load.'));
