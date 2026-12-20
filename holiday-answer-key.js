@@ -1,0 +1,47 @@
+/* SPOILER FILE: Do not open until after playing. Never render these values before Reveal. */
+window.WW_KEYS = {
+  'home-alone-2': [
+    ['inflatable clown', 'clown', 'inflatable clown toy'],
+    ['frank', 'uncle frank'],
+    ['buzz'],
+    ['sniffer', 'trout sniffer'],
+    ['florida'],
+    ['new york', 'new york city', 'nyc'],
+    ['sticky'],
+    ['plaza', 'the plaza', 'plaza hotel'],
+    ['peter'],
+    ['three', '3'],
+    ['cheese', 'plain cheese'],
+    ['duncans', 'duncan', "duncan's"],
+    ['children', 'childrens', "children's", 'childrens hospital'],
+    ['turtledoves', 'turtle doves', 'turtle dove', 'two turtle doves'],
+    ['gangster', 'gangster film', 'gangster movie', 'old gangster', 'mobster'],
+    ['rob', 'uncle rob'],
+    ['pigeons', 'pigeon'],
+    ['bricks', 'brick'],
+    ['fireworks', 'firework'],
+    ['967', '$967', 'nine hundred sixty seven', 'nine hundred and sixty seven']
+  ],
+  'christmas-vacation': [
+    ['truck', 'tractor trailer', 'semi', 'semi truck'],
+    ['waist', 'waist down'],
+    ['saw', 'hand saw'],
+    ['todd', 'todd chester', 'todd chesterburn'],
+    ['sap', 'tree sap'],
+    ['frank', 'frank shirley'],
+    ['mary'],
+    ['25000', '25 000', 'twenty five thousand'],
+    ['attic'],
+    ['swimming pool', 'pool', 'in ground pool', 'inground swimming pool'],
+    ['eddie', 'cousin eddie'],
+    ['snots', 'snot'],
+    ['ruby sue', 'rubysue'],
+    ['lubricant', 'silicone lubricant', 'kitchen lubricant', 'cooking spray', 'non caloric silicone based kitchen lubricant'],
+    ['shitter', 'the shitter'],
+    ['allegiance', 'pledge of allegiance'],
+    ['turkey'],
+    ['jelly', 'jelly of the month', 'jelly of the month club'],
+    ['eddie', 'cousin eddie'],
+    ['sewage', 'sewer', 'toilet', 'septic', 'chemical', 'raw sewage', 'sewage waste']
+  ]
+};
